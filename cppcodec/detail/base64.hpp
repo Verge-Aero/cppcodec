@@ -88,6 +88,12 @@ public:
     {
 #ifndef DISABLE_EXCEPTIONS
         throw std::domain_error("invalid last encoding symbol index in a tail");
+#else
+        /* When exceptions are disabled the throw above is preprocessed
+         * out and the function falls off the end. Return a sentinel
+         * 0xFF (invalid index) so callers in -fno-exceptions builds get
+         * deterministic behavior rather than UB. */
+        return 0xFF;
 #endif
     }
 
